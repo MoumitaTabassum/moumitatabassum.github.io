@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moumita Tabassum, Ph.D.</title>
+<meta name="claude:search" content="Personal academic website for Moumita Tabassum, Ph.D., computer science educator and accessibility researcher joining Pellissippi State Community College. Blue and gold faculty homepage with research, publications, teaching, education, awards, projects and contact, plus a small playable block-coding grid puzzle.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+<style>
+/* Palette: Pellissippi blue text on very light oranges, gold accents. Type: Atkinson Hyperlegible, drawn for low-vision readers. */
+:root{color-scheme:light;--blue:#00417f;--deep:#002c5a;--gold:#ffc72c;--bg:#fffaf4;--ink:#002c5a;--soft:#3a5f87;--line:#ecd3b8;--link:#00417f;--tint:#ffefdd;--cream:#fff5ea;--sand:#ffe6cc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h2{font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:20px;line-height:1.3;font-weight:800}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;box-shadow:0 0 0 3px var(--deep)}
+.wrap{max-width:1200px;margin:auto;padding-inline:clamp(18px,4vw,40px)}
+.band{padding-block:clamp(52px,8vw,92px)}
+.soft{color:var(--soft)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.skip{position:absolute;left:12px;top:-80px;background:var(--gold);color:var(--deep);padding:12px 18px;font-weight:800;z-index:9}.skip:focus{top:12px}
+.hero{background:var(--cream);color:var(--blue)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 28px;padding-block:14px}
+.bar a{color:var(--blue);text-decoration:none;display:inline-block;padding:10px 0}.bar a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px}
+.bar ul{display:flex;flex-wrap:wrap;gap:0 24px}.bar>a{font-weight:800}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(20px,4vw,48px) clamp(48px,7vw,84px)}
+h1{font-size:clamp(42px,6vw,72px);line-height:1;font-weight:800;letter-spacing:-.025em}
+.lead{font-size:clamp(19px,2vw,23px);line-height:1.42;margin-top:22px;max-width:30em}
+.post{margin-top:26px;background:var(--tint);color:var(--blue);border:1px solid var(--line);padding:16px 20px;font-size:18px;line-height:1.4;max-width:27em}
+.post{padding:0;font-weight:600}.post img{display:block;box-sizing:border-box;width:100%;height:auto;background:#fff;padding:20px}.post span{display:block;border-top:4px solid var(--gold);padding:12px 20px}
+.go{margin-top:24px;display:flex;flex-wrap:wrap;gap:6px 26px}.go a{color:var(--blue);font-weight:600;padding:9px 0;text-decoration-color:var(--gold);text-decoration-thickness:2px}
+.game{background:var(--sand);padding:clamp(14px,2vw,22px)}
+.game h2{font-size:21px;letter-spacing:0}
+.game>p{font-size:15.5px;line-height:1.45;color:var(--ink);margin-top:4px}
+#map{display:block;width:100%;height:auto;margin-top:14px}
+#bot{transition:transform .28s ease}#face{transition:transform .28s ease}
+.say{min-height:3em;display:flex;align-items:center;font-size:16px;color:var(--ink)!important}
+.prog{display:flex;flex-wrap:wrap;gap:6px;min-height:52px;align-content:flex-start}
+.game button{font-family:inherit;font-size:15.5px;font-weight:600;line-height:1.2;min-height:44px;padding:8px 13px;border:0;border-radius:5px;cursor:pointer;color:#fff;background:#0b5aa6}
+.game button:hover{filter:brightness(1.12)}.game button:disabled{opacity:.5;cursor:default}
+.prog button,.tray button{position:relative;border-radius:5px;padding-left:18px}
+.prog button::before,.tray button::before{content:"";position:absolute;left:0;top:50%;width:7px;height:16px;margin-top:-8px;background:var(--sand);border-radius:0 8px 8px 0}
+.game .t{background:#8fc4f5;color:#002c5a}.game .r{background:#fff;color:#002c5a;box-shadow:inset 0 0 0 1.5px var(--blue)}
+.game .on{outline:3px solid var(--gold);outline-offset:1px;box-shadow:0 0 0 6px var(--deep)}
+.empty{color:var(--ink);font-size:15.5px;align-self:center}
+.lab{font-size:15px;font-weight:600;margin:10px 0 6px;color:var(--ink)!important}
+.tray,.ctl{display:flex;flex-wrap:wrap;gap:6px}.ctl{margin-top:14px;padding-top:14px;border-top:1px solid #e3bd94}
+.game #run{background:var(--gold);color:#002c5a;font-weight:800;padding-inline:22px}
+.game .q{background:none;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<a class="skip" href="#education">Skip to main content</a>
+<header class="hero" id="top"><div class="wrap">
+<nav class="bar" aria-label="Main"><a href="#top">Moumita Tabassum</a><ul><li><a href="#research">Research</a></li><li><a href="#teaching">Teaching</a></li><li><a href="#awards">Awards</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<div class="top">
+<div>
+<h1>Moumita Tabassum</h1>
+<p class="lead">I hold a Ph.D. in computer science. I teach programming, and I design programming tools that students with and without visual impairments can use.</p>
+<p class="post"><img src="pellissippi-state-logo.png" alt="Pellissippi State Community College" width="1200" height="278"><span>Full-time faculty, starting January 2027</span></p>
+<p class="go"><a href="#contact">Get in touch</a></p>
+</div>
+<section class="game" aria-labelledby="gt">
+<h2 id="gt">Get the robot to the star</h2>
+<p>A small puzzle made for this page, inspired by my Grid-world research. It works by mouse, touch or keyboard.</p>
+<svg id="map" viewBox="0 0 600 400" role="img" aria-label="Puzzle map"></svg>
+<p class="say" id="say">This program is ready. Press Run to try it.</p>
+<p class="lab" id="pl">Your program (select a block to remove it)</p>
+<ol class="prog" id="prog" aria-labelledby="pl"></ol>
+<p class="lab" id="al">Add a block</p>
+<div class="tray" id="tray" role="group" aria-labelledby="al"></div>
+<div class="ctl"><button id="run">Run</button><button class="q" id="clear">Clear</button><button class="q" id="next">Next map</button><button class="q" id="snd" aria-pressed="false">Sound cues</button></div>
+<p class="sr" id="live" role="status"></p>
+</section>
+</div></div></header>
+
+<main>
+<style>
+.duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px clamp(28px,5vw,72px);align-items:start}
+.duo .big{font-size:20px;line-height:1.5}
+.feat{border-top:3px solid var(--blue)}
+.feat li{padding:16px 0;border-bottom:1px solid var(--line)}
+.pubs{margin-top:clamp(44px,6vw,68px)}
+.pubs h2{font-size:clamp(25px,3vw,32px);margin-bottom:12px}
+.pubs li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 24px;padding:22px 0;border-top:1px solid var(--line)}
+.pubs .y{font-size:26px;font-weight:800;line-height:1.1;color:var(--link)}
+.pubs p{margin-top:4px;max-width:70ch}
+.main{font-size:23px}
+@media(max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.pubs li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band teach" id="education"><div class="wrap">
+<h2>Education</h2><div class="edu">
+<div><b>2023</b><h3>Ph.D. in computer science</h3><p class="soft">The University of Alabama, Tuscaloosa<br>Advisor: <a href="https://gray.cs.ua.edu/">Dr. Jeff Gray</a></p></div>
+<div><b>2019</b><h3>M.S. in computer science</h3><p class="soft">The University of Alabama, Tuscaloosa</p></div>
+<div><b>2014</b><h3>B.S. in computer science and engineering</h3><p class="soft">Rajshahi University of Engineering and Technology, Bangladesh</p></div>
+</div>
+</div></section>
+
+<section class="band" id="research"><div class="wrap">
+<div class="duo">
+<div><h2>Block coding that does not depend on sight</h2></div>
+<div><p class="big">Block languages help beginners because the blocks take care of the syntax. They are also highly visual, which can shut out students with visual impairments. My doctoral project, Grid-world, is a web-based block language built for both groups.</p>
+<ul class="feat" style="margin-top:26px">
+<li><h3>Learning through games</h3>Students practice iteration and selection by moving a character across a two-dimensional grid.</li>
+<li><h3>Keyboard and audio access</h3>Students can work from the keyboard, with audio cues delivered through a screen reader and no extra hardware.</li>
+<li><h3>Tested with students in mind</h3>Two pilot studies included participants with and without visual impairments, and their feedback pointed to what to improve next.</li>
+</ul></div></div>
+<div class="pubs" id="publications"><h2>Publications</h2><ul>
+<li><span class="y">2024</span><div><h3 class="main"><a href="https://doi.org/10.1145/3626252.3630775">An Accessible Blocks Language for Students with and without Visual Impairments</a></h3><p>Moumita Tabassum, Jeff Gray and Derrick Smith</p><p class="soft">Proceedings of the 55th ACM Technical Symposium on Computer Science Education (SIGCSE), V. 1</p></div></li>
+<li><span class="y">2023</span><div><h3><a href="https://www.proquest.com/openview/68ffe9b7d07192e10d90bd33ce2690b8/1?pq-origsite=gscholar&amp;cbl=18750&amp;diss=y">Blocks-Based Programming for Visually Impaired Children</a></h3><p>Moumita Tabassum</p><p class="soft">Ph.D. dissertation, The University of Alabama. ProQuest Dissertations &amp; Theses, 30313693</p></div></li>
+<li><span class="y">2021</span><div><h3>Designing Accessibility into Blocks Languages</h3><p>Moumita Tabassum, Jeff Gray and Derrick Smith</p><p class="soft">Poster, ACM Technical Symposium on Computer Science Education (SIGCSE), virtual, March 2021</p></div></li>
+<li><span class="y">2020</span><div><h3>Designing Accessible Block Languages to Support the Inclusion of Students with and without Visual Impairments</h3><p>Moumita Tabassum</p><p class="soft">ACM Mid-Southeast Chapter Conference, virtual, November 2020</p></div></li>
+</ul></div>
+</div></section>
+
+<style>
+.teach{background:var(--tint)}
+.rows{margin-top:34px}
+.rows li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,5fr);gap:4px 28px;padding:20px 0;border-top:1px solid var(--line);align-items:baseline}
+.rows .now{background:#fff;border:0;border-left:6px solid var(--gold);padding:24px 24px 24px 18px;margin-inline:-24px}
+.now span:first-child{color:var(--blue);font-weight:800}
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,52px);margin-top:30px}
+.edu b{display:block;font-size:46px;line-height:1;font-weight:800;color:var(--link);margin-bottom:12px}
+.sub{margin-top:clamp(48px,6vw,72px)}.sub>h2{font-size:clamp(25px,3vw,32px)}
+@media(max-width:760px){.rows li{grid-template-columns:minmax(0,1fr)}.rows .now{margin-inline:-18px;padding:20px 18px 20px 12px}.edu{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band teach" id="teaching"><div class="wrap">
+<h2>Teaching</h2>
+<ul class="rows">
+<li class="now"><span>From January 2027</span><h3>Full-time faculty</h3><span class="soft">Pellissippi State Community College, Knoxville, Tennessee</span></li>
+<li><span>August to December 2026</span><h3>High school computer science teacher</h3><span class="soft">Annoor Academy of Knoxville, Tennessee. Also directed the Robotics Club.</span></li>
+<li><span>August 2017 to May 2023</span><h3>Teaching assistant, computer science</h3><span class="soft">The University of Alabama, Tuscaloosa</span></li>
+<li><span>September 2015 to July 2016</span><h3>Lecturer, computer science</h3><span class="soft">Daffodil International University, Dhaka, Bangladesh</span></li>
+<li><span>January to August 2015</span><h3>Lecturer, computer science</h3><span class="soft">Varendra University, Rajshahi, Bangladesh</span></li>
+</ul>
+</div></section>
+
+<style>
+.list{margin-top:32px}
+.list li{padding:16px 0;border-top:1px solid var(--line)}.list li:last-child{border-bottom:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,72px);margin-top:24px}
+.svc li{padding:16px 0;border-top:1px solid var(--line)}
+@media(max-width:760px){.svc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="awards"><div class="wrap">
+<h2>Awards and honors</h2>
+<ul class="list">
+<li><h3>First place, graduate student presentation competition</h3><span class="soft">ACM Mid-Southeast Chapter Conference, November 2020</span></li>
+<li><h3>Three Minute Thesis finalist</h3><span class="soft">The University of Alabama, 2019</span></li>
+<li><h3>Champion, software category</h3><span class="soft">Digital Innovation Fair, 2013</span></li>
+<li><h3>Excellent Performance Award</h3><span class="soft">Department of Computer Science and Engineering, Rajshahi University of Engineering and Technology, 2013</span></li>
+<li><h3>Champion, inter-university project contest</h3><span class="soft">BUET CSE-FEST, 2012</span></li>
+</ul>
+<div class="sub"><h2>Service and outreach</h2><ul class="svc">
+<li><h3>Robotics Club director</h3><span class="soft">Annoor Academy of Knoxville, August to December 2026</span></li>
+<li><h3>NSF proposal reviewer</h3><span class="soft">January 2022</span></li>
+<li><h3>Talk on accessibility in Grid-world</h3><span class="soft">AccessComputing Partner Meeting, October 2020</span></li>
+<li><h3>NSF grant writing support</h3><span class="soft">November 2019</span></li>
+<li><h3>Alabama Robotics Competition</h3><span class="soft">Scorekeeper in 2019 and judge in 2018, The University of Alabama</span></li>
+<li><h3>Alabama Summer Computer Camps</h3><span class="soft">Middle school and high school, June 2018</span></li>
+<li><h3>NCWIT Aspirations in Computing</h3><span class="soft">The University of Alabama, April 2018</span></li>
+<li><h3>Scaling to Petascale Institute, Blue Waters</h3><span class="soft">Beckman Institute, Urbana, Illinois, June 2017</span></li>
+</ul></div>
+</div></section>
+
+<style>
+.proj{background:var(--cream)}
+.pj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,4vw,52px);margin-top:30px}
+.pj li{border-top:4px solid var(--gold);padding-top:16px}.pj p{margin-top:6px;color:var(--soft)}
+@media(max-width:860px){.pj{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band proj" id="projects"><div class="wrap">
+<h2>Earlier projects</h2>
+<ul class="pj">
+<li><h3>Immunization management system</h3><p>A website for Bangladesh's Extended Program of Immunization, with separate features for administrators, officers and users. It won the champion prize at BUET CSE-FEST.</p></li>
+<li><h3>Protein structure prediction</h3><p>B.S. thesis on predicting protein secondary structure with a fuzzy nearest neighbor method.</p></li>
+<li><h3>System analysis for LGED</h3><p>System analysis and design for LGED in Rajshahi, Bangladesh.</p></li>
+</ul>
+</div></section>
+</main>
+
+<style>
+.end{background:var(--sand);color:var(--deep)}
+.end .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end}
+.end a{color:var(--deep)}.mail{font-size:clamp(18px,2.6vw,27px);font-weight:800;overflow-wrap:anywhere;display:inline-block;margin-top:14px}
+.end button{font-family:inherit;font-size:17px;font-weight:800;min-height:48px;padding:0 24px;border:0;border-radius:5px;background:var(--blue);color:#fff;cursor:pointer}
+.end :focus-visible{outline-color:var(--deep);box-shadow:none}
+.fine{grid-column:1/-1;font-size:15px;border-top:1px solid #e3bd94;padding-top:18px;margin-top:20px}
+@media(max-width:600px){.end .wrap{grid-template-columns:minmax(0,1fr);justify-items:start}.fine{justify-self:stretch}}
+</style>
+<footer class="end band" id="contact"><div class="wrap">
+<div><h2>Get in touch</h2><a class="mail" href="mailto:mtabassum@pstcc.edu">mtabassum@pstcc.edu</a><p>Hardin Valley, Tennessee</p></div>
+<button id="copy">Copy email address</button>
+<p class="fine">The text is set in Atkinson Hyperlegible, a typeface designed for readers with low vision.</p>
+</div></footer>
+
+<script>{
+const $=i=>document.getElementById(i),W=6,H=4;
+const B={m:['Move forward','m'],r:['Repeat 3 times: move forward','r'],L:['Turn left','t'],R:['Turn right','t']};
+const D=[[0,-1,'up'],[1,0,'right'],[0,1,'down'],[-1,0,'left']];
+const maps=[{s:[0,3,1],g:[3,0],w:['1,2','2,1','4,2','5,0']},{s:[0,0,1],g:[4,3],w:['2,0','1,2','3,3','5,1']},{s:[5,3,3],g:[0,0],w:['3,3','4,1','1,2','2,0']}];
+let k=0,prog=['r','L','r'],bot,busy=false,snd=false,ac;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const at=(x,y)=>`column ${x+1}, row ${y+1}`;
+const say=(t,l)=>{$('say').textContent=t;if(l)$('live').textContent=l===true?t:l};
+const beep=(f,d=.12,w=0)=>{if(!snd)return;try{ac??=new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+w;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}};
+function draw(){
+ const m=maps[k];let h='';
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const w=m.w.includes(x+','+y);
+  h+=`<rect x="${x*100+3}" y="${y*100+3}" width="94" height="94" rx="6" fill="${w?'#00417f':'#fff'}"/>`;
+  if(w)h+=`<path d="M${x*100+14} ${y*100+36}h72M${x*100+14} ${y*100+64}h72M${x*100+50} ${y*100+14}v22M${x*100+32} ${y*100+36}v28M${x*100+68} ${y*100+36}v28M${x*100+50} ${y*100+64}v22" stroke="#a9c4e0" stroke-width="3"/>`}
+ let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?15:35;p+=`${m.g[0]*100+50+r*Math.cos(a)},${m.g[1]*100+52+r*Math.sin(a)} `}
+ h+=`<polygon points="${p}" fill="#ffc72c" stroke="#00417f" stroke-width="4" stroke-linejoin="round"/>
+ <g id="bot"><g id="face"><rect x="-37" y="-27" width="12" height="54" rx="4" fill="#001d3d" transform="rotate(90)"/><rect x="25" y="-27" width="12" height="54" rx="4" fill="#001d3d" transform="rotate(90)"/><rect x="-28" y="-28" width="56" height="56" rx="13" fill="#0b5aa6"/><rect x="4" y="-19" width="17" height="38" rx="8" fill="#fff"/><circle cx="13" cy="-9" r="5" fill="#002c5a"/><circle cx="13" cy="9" r="5" fill="#002c5a"/><path d="M30 -9L43 0L30 9z" fill="#002c5a"/></g></g>`;
+ $('map').innerHTML=h;home()}
+function home(){const s=maps[k].s;bot={x:s[0],y:s[1],d:s[2],a:(s[2]-1)*90};place();
+ $('map').setAttribute('aria-label',`Map ${k+1} of ${maps.length}, ${W} columns by ${H} rows. The robot starts at ${at(s[0],s[1])}, facing ${D[s[2]][2]}. The star is at ${at(...maps[k].g)}. Walls are at ${maps[k].w.map(w=>at(...w.split(',').map(Number))).join('; ')}.`)}
+function place(){$('bot').style.transform=`translate(${bot.x*100+50}px,${bot.y*100+50}px)`;$('face').style.transform=`rotate(${bot.a}deg)`}
+function list(f){$('prog').innerHTML=prog.length?prog.map((b,i)=>`<li><button class="${B[b][1]}" data-i="${i}" aria-label="${B[b][0]}, step ${i+1}. Remove">${B[b][0]}</button></li>`).join(''):'<li class="empty">No blocks yet. Add one below.</li>';
+ if(f!=null)($('prog').querySelectorAll('button')[Math.min(f,prog.length-1)]||$('tray').firstElementChild).focus()}
+const lock=v=>{busy=v;document.querySelectorAll('.game button').forEach(b=>{if(b.id!='run'&&b.id!='snd')b.disabled=v});$('run').setAttribute('aria-disabled',v)};
+const wait=()=>new Promise(r=>setTimeout(r,still?120:400));
+$('tray').innerHTML=Object.keys(B).map(b=>`<button class="${B[b][1]}" data-b="${b}">${B[b][0]}</button>`).join('');
+$('tray').onclick=e=>{const b=e.target.dataset.b;if(!b||busy)return;if(prog.length>=16)return say('That is the limit of 16 blocks. Remove one to add another.',true);prog.push(b);list();home();say(`Added: ${B[b][0]}.`,true)};
+$('prog').onclick=e=>{const i=e.target.dataset.i;if(i==null||busy)return;const b=prog.splice(+i,1)[0];list(+i);home();say(`Removed: ${B[b][0]}.`,true)};
+$('clear').onclick=()=>{prog=[];list();home();say('Program cleared.',true)};
+$('next').onclick=()=>{k=(k+1)%maps.length;prog=[];draw();list();say(`Map ${k+1} of ${maps.length}. Build a program to reach the star.`,`${$('map').getAttribute('aria-label')}`)};
+$('snd').onclick=()=>{snd=!snd;$('snd').setAttribute('aria-pressed',snd);$('snd').textContent=snd?'Sound cues on':'Sound cues';beep(520)};
+$('run').onclick=async()=>{
+ if(busy)return;if(!prog.length)return say('Add a block first, then press Run.',true);
+ home();lock(true);const m=maps[k],won=()=>bot.x==m.g[0]&&bot.y==m.g[1];let end='',log=[];
+ await wait();
+ for(let i=0;i<prog.length&&!end;i++){const b=prog[i],el=$('prog').querySelectorAll('button')[i];el.classList.add('on');
+  if(b=='L'||b=='R'){const s=b=='L'?-1:1;bot.d=(bot.d+s+4)%4;bot.a+=s*90;place();beep(330);say(`Turned to face ${D[bot.d][2]}.`);log.push(`turned ${D[bot.d][2]}`);await wait()}
+  else for(let n=b=='r'?3:1;n--&&!end;){const x=bot.x+D[bot.d][0],y=bot.y+D[bot.d][1];
+   if(x<0||y<0||x>=W||y>=H||m.w.includes(x+','+y)){beep(110,.35);end=`Bump. Something blocks the way ${D[bot.d][2]} from ${at(bot.x,bot.y)}. Change a block and run again.`;break}
+   bot.x=x;bot.y=y;place();beep(440+60*x+40*(H-y));say(`Moved to ${at(x,y)}.`);log.push(`moved to ${at(x,y)}`);await wait();
+   if(won()){[523,659,784].forEach((f,j)=>beep(f,.3,j*.13));end='The robot reached the star. Try the next map.'}}
+  el.classList.remove('on')}
+ end||=`The program ended at ${at(bot.x,bot.y)}. The star is at ${at(...m.g)}. Add more blocks.`;
+ lock(false);say(end,`${log.length?'The robot '+log.join(', ')+'. ':''}${end}`)};
+$('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writeText('mtabassum@pstcc.edu');b.textContent='Email address copied'}catch{b.textContent='Select the address to copy it'}setTimeout(()=>b.textContent='Copy email address',2500)};
+draw();list();
+}</script>
+</body></html>
